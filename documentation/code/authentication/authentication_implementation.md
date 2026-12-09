@@ -52,4 +52,4 @@ These are earlier results, not a fresh test of this snapshot. Two login widget t
 1. Move Firebase calls out of screens into an authentication repository so behaviour can be tested independently.
 2. Align registration with the agreed password policy, autofill.
 
-Guest access, guest-account upgrading, account deletion, email verification, and private-data security rules remain planned. The current registration form only requires a nonempty password and matching confirmation; the configured Firebase password policy still needs checking.
+Guest access, guest-account upgrading, account deletion, email verification, and private-data security rules remain planned. Before contacting Firebase, the registration form checks that the password is between 6 and 4096 characters long and that both password entries match.

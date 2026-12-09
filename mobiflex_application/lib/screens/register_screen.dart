@@ -149,6 +149,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           () => _confirmPasswordFocus.requestFocus(),
                       decoration: InputDecoration(
                         labelText: 'Password',
+                        helperText: 'Use at least 6 characters.',
                         border: const OutlineInputBorder(),
                         suffixIcon: IconButton(
                           tooltip:
@@ -171,7 +172,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         if (value == null || value.isEmpty) {
                           return 'Enter your password';
                         }
-
+                        if (value.length < 6) {
+                          return 'Password is too short. Use at least 6 characters.';
+                        }
+                        if (value.length > 4096) {
+                          return 'Password is too long. Use 4,096 characters or fewer.';
+                        }
                         return null;
                       },
                     ),
