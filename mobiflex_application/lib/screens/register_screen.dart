@@ -17,13 +17,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
+  final _confirmPasswordFocus = FocusNode();
 
   bool _isLoading = false;
+  bool _isPasswordHidden = true;
+  bool _isConfirmPasswordHidden = true;
+
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
+    _confirmPasswordFocus.dispose();
     super.dispose();
   }
 
@@ -111,7 +116,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const SizedBox(height: 32),
                     TextFormField(
                       controller: _emailController,
+                      enabled: !_isLoading,
                       keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
                       decoration: const InputDecoration(
                         labelText: 'Email',
                         border: OutlineInputBorder(),
@@ -135,26 +142,74 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _passwordController,
-                      obscureText: true,
-                      decoration: const InputDecoration(
+                      enabled: !_isLoading,
+                      obscureText: _isPasswordHidden,
+                      textInputAction: TextInputAction.next,
+                      onEditingComplete:
+                          () => _confirmPasswordFocus.requestFocus(),
+                      decoration: InputDecoration(
                         labelText: 'Password',
-                        border: OutlineInputBorder(),
+                        helperText: 'Use at least 6 characters.',
+                        border: const OutlineInputBorder(),
+                        suffixIcon: IconButton(
+                          tooltip:
+                              _isPasswordHidden
+                                  ? 'Show password'
+                                  : 'Hide password',
+                          icon: Icon(
+                            _isPasswordHidden
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                          ),
+                          onPressed: () {
+                            setState(
+                              () => _isPasswordHidden = !_isPasswordHidden,
+                            );
+                          },
+                        ),
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Enter your password';
                         }
-
+                        if (value.length < 6) {
+                          return 'Password is too short. Use at least 6 characters.';
+                        }
+                        if (value.length > 4096) {
+                          return 'Password is too long. Use 4,096 characters or fewer.';
+                        }
                         return null;
                       },
                     ),
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _confirmPasswordController,
-                      obscureText: true,
-                      decoration: const InputDecoration(
+                      enabled: !_isLoading,
+                      obscureText: _isConfirmPasswordHidden,
+                      focusNode: _confirmPasswordFocus,
+                      textInputAction: TextInputAction.done,
+                      onFieldSubmitted: (_) => _submit(),
+                      decoration: InputDecoration(
                         labelText: 'Confirm password',
-                        border: OutlineInputBorder(),
+                        border: const OutlineInputBorder(),
+                        suffixIcon: IconButton(
+                          tooltip:
+                              _isConfirmPasswordHidden
+                                  ? 'Show password'
+                                  : 'Hide password',
+                          icon: Icon(
+                            _isConfirmPasswordHidden
+                                ? Icons.visibility
+                                : Icons.visibility_off,
+                          ),
+                          onPressed: () {
+                            setState(
+                              () =>
+                                  _isConfirmPasswordHidden =
+                                      !_isConfirmPasswordHidden,
+                            );
+                          },
+                        ),
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
