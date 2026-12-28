@@ -86,116 +86,121 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 400),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      'MobiFlex',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineLarge,
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Log in to your account',
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 32),
-                    TextFormField(
-                      controller: _emailController,
-                      enabled: !_isLoading,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                        labelText: 'Email',
-                        border: OutlineInputBorder(),
+              child: AutofillGroup(
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        'MobiFlex',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.headlineLarge,
                       ),
-                      validator: (value) {
-                        final email = (value ?? '').trim();
-
-                        if (email.isEmpty) {
-                          return 'Enter your email';
-                        }
-
-                        if (!RegExp(
-                          r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                        ).hasMatch(email)) {
-                          return 'Enter a valid email address';
-                        }
-
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _passwordController,
-                      enabled: !_isLoading,
-                      obscureText: _isPasswordHidden,
-                      textInputAction: TextInputAction.done,
-                      onFieldSubmitted: (_) => _submit(),
-                      decoration: InputDecoration(
-                        labelText: 'Password',
-                        border: const OutlineInputBorder(),
-                        suffixIcon: IconButton(
-                          tooltip:
-                              _isPasswordHidden
-                                  ? 'Show password'
-                                  : 'Hide password',
-                          icon: Icon(
-                            _isPasswordHidden
-                                ? Icons.visibility
-                                : Icons.visibility_off,
-                          ),
-                          onPressed: () {
-                            setState(
-                              () => _isPasswordHidden = !_isPasswordHidden,
-                            );
-                          },
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Log in to your account',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 32),
+                      TextFormField(
+                        controller: _emailController,
+                        autofillHints: const [AutofillHints.username],
+                        enabled: !_isLoading,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        decoration: const InputDecoration(
+                          labelText: 'Email',
+                          border: OutlineInputBorder(),
                         ),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Enter your password';
-                        }
+                        validator: (value) {
+                          final email = (value ?? '').trim();
 
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      onPressed: _isLoading ? null : _submit,
-                      child: Text(_isLoading ? 'Logging in...' : 'Log in'),
-                    ),
-                    TextButton(
-                      onPressed:
-                          _isLoading
-                              ? null
-                              : () {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => const ResetPasswordScreen(),
-                                  ),
-                                );
-                              },
-                      child: const Text('Forgot password?'),
-                    ),
-                    TextButton(
-                      onPressed:
-                          _isLoading
-                              ? null
-                              : () {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder:
-                                        (context) => const RegisterScreen(),
-                                  ),
-                                );
-                              },
-                      child: const Text('Create an account'),
-                    ),
-                  ],
+                          if (email.isEmpty) {
+                            return 'Enter your email';
+                          }
+
+                          if (!RegExp(
+                            r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
+                          ).hasMatch(email)) {
+                            return 'Enter a valid email address';
+                          }
+
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 16),
+                      TextFormField(
+                        controller: _passwordController,
+                        autofillHints: const [AutofillHints.password],
+                        enabled: !_isLoading,
+                        obscureText: _isPasswordHidden,
+                        textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _submit(),
+                        decoration: InputDecoration(
+                          labelText: 'Password',
+                          border: const OutlineInputBorder(),
+                          suffixIcon: IconButton(
+                            tooltip:
+                                _isPasswordHidden
+                                    ? 'Show password'
+                                    : 'Hide password',
+                            icon: Icon(
+                              _isPasswordHidden
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                            ),
+                            onPressed: () {
+                              setState(
+                                () => _isPasswordHidden = !_isPasswordHidden,
+                              );
+                            },
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Enter your password';
+                          }
+
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 24),
+                      FilledButton(
+                        onPressed: _isLoading ? null : _submit,
+                        child: Text(_isLoading ? 'Logging in...' : 'Log in'),
+                      ),
+                      TextButton(
+                        onPressed:
+                            _isLoading
+                                ? null
+                                : () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder:
+                                          (_) => const ResetPasswordScreen(),
+                                    ),
+                                  );
+                                },
+                        child: const Text('Forgot password?'),
+                      ),
+                      TextButton(
+                        onPressed:
+                            _isLoading
+                                ? null
+                                : () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder:
+                                          (context) => const RegisterScreen(),
+                                    ),
+                                  );
+                                },
+                        child: const Text('Create an account'),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
