@@ -149,7 +149,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           () => _confirmPasswordFocus.requestFocus(),
                       decoration: InputDecoration(
                         labelText: 'Password',
-                        helperText: 'Use at least 6 characters.',
+                        helperText:
+                            'Use at least 6 characters, including an uppercase '
+                            'letter and a special character.',
+                        helperMaxLines: 3,
                         border: const OutlineInputBorder(),
                         suffixIcon: IconButton(
                           tooltip:
@@ -177,6 +180,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         }
                         if (value.length > 4096) {
                           return 'Password is too long. Use 4,096 characters or fewer.';
+                        }
+                        if (!RegExp(r'[A-Z]').hasMatch(value)) {
+                          return 'Include at least one uppercase letter.';
+                        }
+                        const symbols = r'''^$*.[]{}()?"!@#%&/\,><':;|_~`-''';
+                        if (!symbols.split('').any(value.contains)) {
+                          return 'Include a special character, such as ! or @.';
                         }
                         return null;
                       },

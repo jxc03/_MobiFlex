@@ -15,6 +15,13 @@ I built the initial authentication flow using Flutter and Firebase Authenticatio
 - Users can show or hide their passwords and complete the login, registration, and password reset forms using the keyboard.
 - While Firebase processes a request, the form keeps the submitted values visible and prevents further edits. If the request fails, the fields unlock so the user can try again.
 
+- Registration password validation:
+  - Between 6 and 4096 characters.
+  - At least one uppercase letter.
+  - At least one special character.
+  - Both password entries must match.
+- Firebase password policy configured to enforce the same requirement.
+
 ## How the code works
 
 Paths are relative to `mobiflex_application/lib/`.
@@ -50,6 +57,6 @@ These are earlier results, not a fresh test of this snapshot. Two login widget t
 ## Next update
 
 1. Move Firebase calls out of screens into an authentication repository so behaviour can be tested independently.
-2. Align registration with the agreed password policy, autofill.
+2. Add autofill for saved logins.
 
-Guest access, guest-account upgrading, account deletion, email verification, and private-data security rules remain planned. Before contacting Firebase, the registration form checks that the password is between 6 and 4096 characters long and that both password entries match.
+Guest access, guest-account upgrading, account deletion, email verification, and private-data security rules remain planned.
