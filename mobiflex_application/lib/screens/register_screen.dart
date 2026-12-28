@@ -53,7 +53,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Account created successfully')),
       );
-      Navigator.of(context).pop();
+      Navigator.of(context).popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
 
@@ -91,6 +91,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(automaticallyImplyLeading: !_isLoading),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -229,12 +230,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       child: Text(
                         _isLoading ? 'Creating account...' : 'Create account',
                       ),
-                    ),
-
-                    TextButton(
-                      onPressed:
-                          _isLoading ? null : () => Navigator.of(context).pop(),
-                      child: const Text('Already have an account? Log in'),
                     ),
                   ],
                 ),

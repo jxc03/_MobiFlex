@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import 'home_screen.dart';
-import 'login_screen.dart';
+import 'welcome_screen.dart';
 
 /// Displays the appropriate screen for the current Firebase session.
 class AuthGate extends StatelessWidget {
@@ -34,7 +34,7 @@ class AuthGate extends StatelessWidget {
           return const HomeScreen();
         }
 
-        return const LoginScreen();
+        return const WelcomeScreen();
       },
     );
   }
